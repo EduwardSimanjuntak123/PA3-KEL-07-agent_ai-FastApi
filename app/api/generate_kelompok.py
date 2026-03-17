@@ -1,12 +1,10 @@
 from fastapi import APIRouter
-from app.services.kelompok_service import KelompokService
+from app.agent.kelompok_agent import KelompokAgent
 
 router = APIRouter()
 
 @router.post("/generate-kelompok")
 def generate(data: dict):
-
-    print("DATA MASUK:", data)
 
     dosen_context = data["dosen_context"][0]
 
@@ -14,9 +12,9 @@ def generate(data: dict):
     prodi_id = dosen_context["prodi_id"]
     kategori_pa = dosen_context["kategori_pa"]
 
-    service = KelompokService()
+    agent = KelompokAgent()
 
-    hasil = service.generate(
+    hasil = agent.run(
         angkatan=angkatan,
         prodi_id=prodi_id,
         kategori_pa=kategori_pa
